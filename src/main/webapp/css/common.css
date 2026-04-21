@@ -1,0 +1,248 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 头部导航 */
+header {
+    background: #1f4e79;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #2c5a91;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 18px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* 底部 */
+footer {
+    background: #1f4e79;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* 首页新闻 */
+h2 {
+    margin: 40px 0 20px;
+    font-size: 26px;
+    color: #1f4e79;
+    text-align: center;
+}
+
+ul {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    list-style: none;
+}
+
+ul li {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+}
+
+ul li a {
+    color: #222;
+    font-size: 15px;
+    text-decoration: none;
+    display: block;
+}
+
+ul li a:hover {
+    color: #2c5a91;
+    text-decoration: underline;
+}
+
+/* 关于我们 */
+.content {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    min-height: 400px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content h2 {
+    font-size: 28px;
+    color: #1f4e79;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.8;
+}
+
+/* 报价页面表格 */
+div[style="width:1000px;margin:20px auto;"] {
+    width: 1100px !important;
+    margin: 30px auto !important;
+    padding: 0 20px;
+}
+
+div[style="width:1000px;margin:20px auto;"] h2 {
+    font-size: 24px;
+    color: #2c5a91;
+    margin-bottom: 20px;
+    border-left: 5px solid #1f4e79;
+    padding-left: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+table th {
+    background: #2c5a91;
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-weight: normal;
+}
+
+table td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+    background: #f7f9fc;
+}
+
+form[style="margin:0;"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+input[type="number"] {
+    width: 140px;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+}
+
+input[type="number"]:focus {
+    border-color: #2c5a91;
+}
+
+button[type="submit"] {
+    padding: 6px 14px;
+    background: #1f4e79;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: #163b5e;
+}
+
+/* ====================== */
+/* 登录页面美化（只改CSS） */
+/* ====================== */
+body:has(form[action*="LoginServlet"]) {
+    background-color: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+}
+
+body:has(form[action*="LoginServlet"]) h2 {
+    color: #1f4e79;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+body:has(form[action*="LoginServlet"]) form {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    width: 400px;
+    text-align: center;
+}
+
+body:has(form[action*="LoginServlet"]) input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+body:has(form[action*="LoginServlet"]) input:focus {
+    border-color: #2c5a91;
+    outline: none;
+}
+
+body:has(form[action*="LoginServlet"]) button {
+    width: 100%;
+    padding: 12px;
+    background: #1f4e79;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+body:has(form[action*="LoginServlet"]) button:hover {
+    background: #163b5e;
+}
+
+body:has(form[action*="LoginServlet"]) br {
+    display: none;
+}
+
+body:has(form[action*="LoginServlet"]) a {
+    color: #2c5a91;
+    text-decoration: none;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+body:has(form[action*="LoginServlet"]) a:hover {
+    text-decoration: underline;
+}
+
+body:has(form[action*="LoginServlet"]) .error {
+    width: 400px;
+    text-align: center;
+    font-size: 14px;
+}
