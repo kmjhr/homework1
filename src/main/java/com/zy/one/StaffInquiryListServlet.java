@@ -29,21 +29,40 @@ public class StaffInquiryListServlet extends HttpServlet {
             }
 
             // 2. 核心：查新表批次主表（按时间倒序）
-            String sql = "SELECT * FROM inquiry_batch ORDER BY create_time DESC";
+            String keyword = req.getParameter("keyword");
+            String statusFilter = req.getParameter("status");
+
+            StringBuilder sql = new StringBuilder("SELECT * FROM inquiry_batch WHERE is_history = 0");
+            ArrayList<Object> params = new ArrayList<>();
+
+            if (keyword != null && !keyword.trim().isEmpty()) {
+                sql.append(" AND (batch_no LIKE ? OR username LIKE ?)");
+                params.add("%" + keyword.trim() + "%");
+                params.add("%" + keyword.trim() + "%");
+            }
+            if (statusFilter != null && !statusFilter.trim().isEmpty()) {
+                sql.append(" AND status = ?");
+                params.add(statusFilter.trim());
+            }
+            sql.append(" ORDER BY create_time DESC");
+
             Connection conn = DBUtil.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+            PreparedStatement pstmt = conn.prepareStatement(sql.toString());
+            for (int i = 0; i < params.size(); i++) {
+                pstmt.setObject(i + 1, params.get(i));
+            }
             ResultSet rs = pstmt.executeQuery();
 
             List<Inquiry> inquiryList = new ArrayList<>();
             while (rs.next()) {
                 Inquiry in = new Inquiry();
-                in.setId(rs.getInt("id"));
                 in.setBatchNo(rs.getString("batch_no"));
                 in.setUsername(rs.getString("username"));
                 in.setTotalQuantity(rs.getInt("total_quantity"));
                 in.setTotalPrice(rs.getDouble("total_price"));
                 in.setStatus(rs.getString("status"));
                 in.setCreateTime(rs.getString("create_time"));
+                in.setIsHistory(rs.getInt("is_history"));
                 inquiryList.add(in);
             }
 
@@ -54,6 +73,8 @@ public class StaffInquiryListServlet extends HttpServlet {
 
             // 4. 传数据给前端
             req.setAttribute("inquiryList", inquiryList);
+            req.setAttribute("keyword", keyword);
+            req.setAttribute("status", statusFilter);
             req.getRequestDispatcher("staffInquiryList.jsp").forward(req, resp);
 
         } catch (Exception e) {
@@ -68,17 +89,39 @@ public class StaffInquiryListServlet extends HttpServlet {
 
     // 内部类：适配新表字段
     public static class Inquiry {
-        private int id;
         private String batchNo; // 批次号
         private String username;
         private int totalQuantity; // 总数量
         private double totalPrice; // 总价格
         private String status;
         private String createTime;
+        private int isHistory;
+        private int isFavorite;
+        private String source;
 
-        // 生成 Getter/Setter
-        public int getId() { return id; }
-        public void setId(int id) { this.id = id; }
+        public String getSource() {
+            return source;
+        }
+
+        public void setSource(String source) {
+            this.source = source;
+        }
+
+        public int getIsFavorite() {
+            return isFavorite;
+        }
+
+        public void setIsFavorite(int isFavorite) {
+            this.isFavorite = isFavorite;
+        }
+
+        public int getIsHistory() {
+            return isHistory;
+        }
+
+        public void setIsHistory(int isHistory) {
+            this.isHistory = isHistory;
+        }
         public String getBatchNo() { return batchNo; }
         public void setBatchNo(String batchNo) { this.batchNo = batchNo; }
         public String getUsername() { return username; }

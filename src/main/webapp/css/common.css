@@ -71,7 +71,76 @@ ul li a:hover {
     text-decoration: underline;
 }
 
-/* 关于我们 */
+/* 按钮样式 */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #2196F3;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #1976D2;
+    text-decoration: none !important;
+}
+
+.btn-orange {
+    background: #FF9800;
+}
+
+.btn-orange:hover {
+    background: #F57C00;
+}
+
+.btn-danger {
+    background: #f44336;
+}
+
+.btn-danger:hover {
+    background: #d32f2f;
+}
+
+/* 表格通用优化 */
+table {
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th {
+    background: #f5f7fa;
+    color: #606266;
+    font-weight: 600;
+    text-align: left;
+}
+
+td {
+    color: #606266;
+    border: 1px solid #ebeef5;
+}
+
+tr:hover {
+    background-color: #f5f7fa;
+}
+
+/* 状态标签 */
+.badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: white;
+}
+
+.badge-blue { background: #2196F3; }
+.badge-green { background: #4CAF50; }
+.badge-orange { background: #FF9800; }
+.badge-gray { background: #909399; }
 .content {
     max-width: 1000px;
     margin: 60px auto;
@@ -168,81 +237,4 @@ button[type="submit"] {
 
 button[type="submit"]:hover {
     background: #163b5e;
-}
-
-/* ====================== */
-/* 登录页面美化（只改CSS） */
-/* ====================== */
-body:has(form[action*="LoginServlet"]) {
-    background-color: #f5f7fa;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 80px;
-}
-
-body:has(form[action*="LoginServlet"]) h2 {
-    color: #1f4e79;
-    margin-bottom: 30px;
-    font-size: 28px;
-}
-
-body:has(form[action*="LoginServlet"]) form {
-    background: white;
-    padding: 40px 35px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    width: 400px;
-    text-align: center;
-}
-
-body:has(form[action*="LoginServlet"]) input {
-    width: 100%;
-    padding: 12px 15px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-body:has(form[action*="LoginServlet"]) input:focus {
-    border-color: #2c5a91;
-    outline: none;
-}
-
-body:has(form[action*="LoginServlet"]) button {
-    width: 100%;
-    padding: 12px;
-    background: #1f4e79;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-body:has(form[action*="LoginServlet"]) button:hover {
-    background: #163b5e;
-}
-
-body:has(form[action*="LoginServlet"]) br {
-    display: none;
-}
-
-body:has(form[action*="LoginServlet"]) a {
-    color: #2c5a91;
-    text-decoration: none;
-    margin-top: 15px;
-    display: inline-block;
-}
-
-body:has(form[action*="LoginServlet"]) a:hover {
-    text-decoration: underline;
-}
-
-body:has(form[action*="LoginServlet"]) .error {
-    width: 400px;
-    text-align: center;
-    font-size: 14px;
 }

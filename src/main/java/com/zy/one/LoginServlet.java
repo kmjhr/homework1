@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Cookie;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -49,15 +50,24 @@ public class LoginServlet extends HttpServlet {
             if (rs.next()) {
                 // 登录成功：存Session+跳转
                 String role = rs.getString("role");
+                String company = rs.getString("company"); // 获取公司字段
                 HttpSession session = request.getSession();
                 session.setAttribute("loginUser", username);
                 session.setAttribute("loginRole", role);
+                session.setAttribute("loginCompany", company); // 存入 Session
 
-                if ("staff".equals(role)) {
-                    response.sendRedirect(request.getContextPath() + "/index1.jsp");
-                } else {
-                    response.sendRedirect(request.getContextPath() + "/index1.jsp");
+                // 检查是否勾选了"记住我"
+                String remember = request.getParameter("remember");
+                if ("on".equals(remember)) {
+                    // 创建Cookie，设置最大存活时间为7天
+                    Cookie cookie = new Cookie("loginUser", username);
+                    cookie.setMaxAge(7 * 24 * 60 * 60); // 7天
+                    cookie.setPath(request.getContextPath()); // 设置路径为应用根路径
+                    response.addCookie(cookie); // 发送到客户端
                 }
+
+                // 统一重定向到news页面
+                response.sendRedirect(request.getContextPath() + "/news");
             } else {
                 // 登录失败：把提示存到request，转发回登录页（核心改法）
                 // ====== 新增代码2：兜底防空，确保msg一定有值 ======

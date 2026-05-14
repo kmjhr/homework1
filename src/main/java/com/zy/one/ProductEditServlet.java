@@ -26,7 +26,9 @@ public class ProductEditServlet extends HttpServlet {
                         "id", rs.getInt("id"),
                         "pname", rs.getString("pname"),
                         "price", rs.getDouble("price"),
-                        "intro", rs.getString("intro")
+                        "intro", rs.getString("intro"),
+                        "specs", rs.getString("spec") == null ? "" : rs.getString("spec"),
+                        "photo", rs.getString("img_path") == null ? "" : rs.getString("img_path")
                 ));
             }
             req.getRequestDispatcher("/productEdit.jsp").forward(req, resp);
@@ -49,14 +51,18 @@ public class ProductEditServlet extends HttpServlet {
             String pname = req.getParameter("pname");
             double price = Double.parseDouble(req.getParameter("price"));
             String intro = req.getParameter("intro");
+            String specs = req.getParameter("specs");
+            String photo = req.getParameter("photo");
 
             Connection conn = DBUtil.getConnection();
-            String sql = "UPDATE product SET pname=?,price=?,intro=? WHERE id=?";
+            String sql = "UPDATE product SET pname=?,price=?,intro=?,spec=?,img_path=? WHERE id=?";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, pname);
             pstmt.setDouble(2, price);
             pstmt.setString(3, intro);
-            pstmt.setInt(4, id);
+            pstmt.setString(4, specs);
+            pstmt.setString(5, photo);
+            pstmt.setInt(6, id);
             pstmt.executeUpdate();
 
             resp.sendRedirect("productList");

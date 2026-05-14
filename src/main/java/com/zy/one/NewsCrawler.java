@@ -32,9 +32,7 @@ public class NewsCrawler extends HttpServlet {
         public String getLink() { return link; }
     }
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-
+    public static List<News> fetchNews() {
         System.out.println("执行优化版爬虫...");
 
         List<News> newsList = new ArrayList<>();
@@ -115,6 +113,13 @@ public class NewsCrawler extends HttpServlet {
         }
 
         System.out.println("最终抓取有效新闻数：" + newsList.size());
+        return newsList;
+    }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        List<News> newsList = fetchNews();
 
         request.setAttribute("newsList", newsList);
         request.getRequestDispatcher("news.jsp").forward(request, response);

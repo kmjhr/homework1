@@ -18,12 +18,14 @@ public class RegisterServlet extends HttpServlet {
 
         String username = request.getParameter("username");
         String password = request.getParameter("password");
+        String company = request.getParameter("company");
 
         try (Connection conn = DBUtil.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement("INSERT INTO user(username,password) VALUES(?,?)")) {
+             PreparedStatement pstmt = conn.prepareStatement("INSERT INTO user(username,password,company,role) VALUES(?,?,?,'user')")) {
 
             pstmt.setString(1, username);
             pstmt.setString(2, password);
+            pstmt.setString(3, company);
             int rows = pstmt.executeUpdate();
 
             if (rows > 0) {

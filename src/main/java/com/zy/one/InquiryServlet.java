@@ -8,14 +8,13 @@ import jakarta.servlet.http.HttpSession;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 @WebServlet("/inquiry")
 public class InquiryServlet extends HttpServlet {
-    // 固定单价
-    private static final double UNIT_PRICE = 13.8;
 
     // 统一处理GET和POST
     @Override
@@ -52,7 +51,7 @@ public class InquiryServlet extends HttpServlet {
                     pstmt.executeUpdate();
                 }
                 conn.close();
-                resp.sendRedirect("productOption");
+                resp.sendRedirect("userCenter");
                 return;
             }
 
@@ -80,11 +79,26 @@ public class InquiryServlet extends HttpServlet {
             // 生成批次号
             String batchNo = UUID.randomUUID().toString().substring(0, 8);
             int totalQuantity = 0;
-            for (int qty : productMap.values()) totalQuantity += qty;
-            double totalAllPrice = totalQuantity * UNIT_PRICE;
+            double totalAllPrice = 0;
 
-            // 【新增2】修改SQL，插入 user_remark 字段
-            String batchSql = "INSERT INTO inquiry_batch(batch_no,username,total_quantity,total_price,status,user_remark) VALUES(?,?,?,?,?,?)";
+            // 获取各产品单价并计算总预测价
+            Map<String, Double> priceMap = new HashMap<>();
+            String priceSql = "SELECT pname, price FROM product";
+            try (PreparedStatement pstmt = conn.prepareStatement(priceSql);
+                 ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    priceMap.put(rs.getString("pname"), rs.getDouble("price"));
+                }
+            }
+
+            for (Map.Entry<String, Integer> entry : productMap.entrySet()) {
+                totalQuantity += entry.getValue();
+                double unitPrice = priceMap.getOrDefault(entry.getKey(), 0.0);
+                totalAllPrice += entry.getValue() * unitPrice;
+            }
+
+            // 【新增2】修改SQL，插入 user_remark 和 source 字段
+            String batchSql = "INSERT INTO inquiry_batch(batch_no,username,total_quantity,total_price,status,user_remark,source) VALUES(?,?,?,?,?,?,?)";
             try (PreparedStatement pstmt = conn.prepareStatement(batchSql)) {
                 pstmt.setString(1, batchNo);
                 pstmt.setString(2, username);
@@ -93,18 +107,20 @@ public class InquiryServlet extends HttpServlet {
                 pstmt.setString(5, "待报价");
                 // 【新增3】设置备注参数
                 pstmt.setString(6, userRemark);
+                pstmt.setString(7, "系统提交");
                 pstmt.executeUpdate();
             }
 
-            // 插入产品明细表（无需修改）
+            // 插入产品明细表
             String itemSql = "INSERT INTO inquiry_item(batch_no,product_name,quantity,unit_price,total_price) VALUES(?,?,?,?,?)";
             try (PreparedStatement pstmt = conn.prepareStatement(itemSql)) {
                 for (Map.Entry<String, Integer> entry : productMap.entrySet()) {
+                    double unitPrice = priceMap.getOrDefault(entry.getKey(), 0.0);
                     pstmt.setString(1, batchNo);
                     pstmt.setString(2, entry.getKey());
                     pstmt.setInt(3, entry.getValue());
-                    pstmt.setDouble(4, UNIT_PRICE);
-                    pstmt.setDouble(5, entry.getValue() * UNIT_PRICE);
+                    pstmt.setDouble(4, unitPrice);
+                    pstmt.setDouble(5, entry.getValue() * unitPrice);
                     pstmt.addBatch();
                 }
                 pstmt.executeBatch();
@@ -112,7 +128,7 @@ public class InquiryServlet extends HttpServlet {
 
             // 关闭资源并跳转
             conn.close();
-            resp.sendRedirect("productOption");
+            resp.sendRedirect("userCenter");
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -24,13 +24,17 @@ public class ProductAddServlet extends HttpServlet {
             String pname = req.getParameter("pname");
             double price = Double.parseDouble(req.getParameter("price"));
             String intro = req.getParameter("intro");
+            String specs = req.getParameter("specs");
+            String photo = req.getParameter("photo");
 
             Connection conn = DBUtil.getConnection();
-            String sql = "INSERT INTO product(pname,price,intro) VALUES(?,?,?)";
+            String sql = "INSERT INTO product(pname,price,intro,spec,img_path) VALUES(?,?,?,?,?)";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, pname);
             pstmt.setDouble(2, price);
             pstmt.setString(3, intro);
+            pstmt.setString(4, specs);
+            pstmt.setString(5, photo);
             pstmt.executeUpdate();
 
             resp.sendRedirect("productList");

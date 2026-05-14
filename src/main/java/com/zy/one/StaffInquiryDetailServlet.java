@@ -61,10 +61,25 @@ public class StaffInquiryDetailServlet extends HttpServlet {
                 ResultSet rs = pstmt.executeQuery();
                 while (rs.next()) {
                     Map<String, Object> item = new HashMap<>();
-                    item.put("product_name", rs.getString("product_name"));
+                    String productName = rs.getString("product_name");
+                    item.put("product_name", productName);
                     item.put("quantity", rs.getInt("quantity"));
                     item.put("unit_price", rs.getDouble("unit_price"));
                     item.put("total_price", rs.getDouble("total_price"));
+                    
+                    // 查询该产品的历史最高价、最低价和平均价，作为参考
+                    String historySql = "SELECT MAX(unit_price) as max_p, MIN(unit_price) as min_p, AVG(unit_price) as avg_p FROM inquiry_item WHERE product_name=? AND batch_no != ?";
+                    try (PreparedStatement hpstmt = conn.prepareStatement(historySql)) {
+                        hpstmt.setString(1, productName);
+                        hpstmt.setString(2, batchNo);
+                        ResultSet hrs = hpstmt.executeQuery();
+                        if (hrs.next()) {
+                            item.put("history_max", hrs.getDouble("max_p"));
+                            item.put("history_min", hrs.getDouble("min_p"));
+                            item.put("history_avg", hrs.getDouble("avg_p"));
+                        }
+                        hrs.close();
+                    }
                     items.add(item);
                 }
             }
@@ -88,6 +103,7 @@ public class StaffInquiryDetailServlet extends HttpServlet {
             String staffPrice = req.getParameter("staff_price");
             String staffRemark = req.getParameter("staff_remark");
             String action = req.getParameter("action");
+            String isHistory = req.getParameter("isHistory"); // 获取收藏复选框
 
             // ===================== 修复：文件上传核心逻辑 =====================
             String fileName = null;
@@ -108,16 +124,18 @@ public class StaffInquiryDetailServlet extends HttpServlet {
             }
 
             // ===================== 修复：数据库更新 =====================
-            Connection conn = DBUtil.getConnection();
-            String sql = "UPDATE inquiry_batch SET staff_price=?,staff_remark=?,file_path=?,handle_status=?,status=? WHERE batch_no=?";
-            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
-                pstmt.setDouble(1, Double.parseDouble(staffPrice));
-                pstmt.setString(2, staffRemark);
-                pstmt.setString(3, fileName); // 现在一定有值
-                pstmt.setString(4, action.equals("audit") ? "已审核" : "已打回");
-                pstmt.setString(5, action.equals("audit") ? "已报价" : "已打回");
-                pstmt.setString(6, batchNo);
-                pstmt.executeUpdate();
+            try (Connection conn = DBUtil.getConnection()) {
+                String sql = "UPDATE inquiry_batch SET staff_price=?,staff_remark=?,file_path=?,handle_status=?,status=?,is_favorite=? WHERE batch_no=?";
+                try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                    pstmt.setDouble(1, Double.parseDouble(staffPrice));
+                    pstmt.setString(2, staffRemark);
+                    pstmt.setString(3, fileName); 
+                    pstmt.setString(4, action.equals("audit") ? "已审核" : "已打回");
+                    pstmt.setString(5, action.equals("audit") ? "已报价" : "已打回");
+                    pstmt.setInt(6, "1".equals(isHistory) ? 1 : 0); // 设置是否收藏
+                    pstmt.setString(7, batchNo);
+                    pstmt.executeUpdate();
+                }
             }
 
             resp.getWriter().write("<script>alert('操作成功！');location.href='staffInquiryList'</script>");

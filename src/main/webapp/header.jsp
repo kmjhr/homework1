@@ -3,9 +3,10 @@
 <div style="text-align: right; padding: 10px;">
   <%
     String loginUser = (String) session.getAttribute("loginUser");
+    String loginCompany = (String) session.getAttribute("loginCompany");
     if (loginUser != null) {
   %>
-  欢迎你，<%= loginUser %> | <a href="logout.jsp">退出登录</a>
+  欢迎你，<%= loginUser %> <%= (loginCompany != null && !loginCompany.isEmpty()) ? "[" + loginCompany + "]" : "" %> | <a href="logout.jsp">退出登录</a>
   <% } else { %>
   <a href="login1.jsp">登录</a> | <a href="register.jsp">注册</a>
   <% } %>
@@ -19,9 +20,11 @@
 
   <%-- 核心：判断角色，动态显示导航 --%>
   <c:choose>
-    <%-- 员工角色：显示「工作中心」，可指向员工专属接口（如staffInquiryList） --%>
+    <%-- 员工角色：显示「询价处理」 --%>
     <c:when test="${sessionScope.loginRole == 'staff'}">
-      <a href="${pageContext.request.contextPath}/staffCenter.jsp">员工中心</a>
+      <a href="${pageContext.request.contextPath}/staffInquiryList">询价处理</a>
+      <a href="${pageContext.request.contextPath}/historyInquiryList">历史报价库</a>
+      <a href="${pageContext.request.contextPath}/favoriteInquiryList" >收藏报价库</a>
     </c:when>
     <%-- 普通用户/未登录：显示「询价中心」，指向userCenter --%>
     <c:otherwise>

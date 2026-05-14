@@ -31,7 +31,7 @@ public class UserCenterServlet extends HttpServlet {
 
             // 3. 查询新表：inquiry_batch（替换旧表inquiry）
             Connection conn = DBUtil.getConnection();
-            String sql = "SELECT * FROM inquiry_batch WHERE username=? ORDER BY id DESC";
+            String sql = "SELECT * FROM inquiry_batch WHERE username=? ORDER BY create_time DESC";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, username);
             ResultSet rs = pstmt.executeQuery();

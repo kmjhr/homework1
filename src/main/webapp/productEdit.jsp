@@ -9,6 +9,8 @@
         <input type="hidden" name="id" value="${product.id}">
         名称：<input name="pname" value="${product.pname}" required><br><br>
         价格：<input name="price" value="${product.price}" required><br><br>
+        规格：<input name="specs" value="${product.specs}"><br><br>
+        图片：<input name="photo" value="${product.photo}"><br><br>
         介绍：<textarea name="intro" rows="5" cols="30">${product.intro}</textarea><br><br>
         <button type="submit">保存修改</button>
     </form>

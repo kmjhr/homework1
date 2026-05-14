@@ -5,14 +5,50 @@
          https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
          version="5.0">
 
-    <!-- 只保留新闻爬虫，RegisterServlet 删掉！-->
-    <servlet>
-        <servlet-name>NewsCrawler</servlet-name>
-        <servlet-class>com.zy.one.NewsCrawler</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>NewsCrawler</servlet-name>
-        <url-pattern>/news</url-pattern>
-    </servlet-mapping>
+    <!-- 监听器配置 -->
+    <listener>
+        <listener-class>com.zy.one.AppContextListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>com.zy.one.SessionListener</listener-class>
+    </listener>
+
+    <!-- 过滤器配置 -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>com.zy.one.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>LoginFilter</filter-name>
+        <filter-class>com.zy.one.LoginFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>LoginFilter</filter-name>
+        <url-pattern>/inquiry*</url-pattern>
+        <url-pattern>/staff*</url-pattern>
+        <url-pattern>/productAdd*</url-pattern>
+        <url-pattern>/productEdit*</url-pattern>
+        <url-pattern>/productDelete*</url-pattern>
+        <url-pattern>/productImport*</url-pattern>
+        <url-pattern>/historyAdd*</url-pattern>
+        <url-pattern>/historyDelete*</url-pattern>
+        <url-pattern>/favorite*</url-pattern>
+    </filter-mapping>
+
+    <!-- 欢迎页面 -->
+    <welcome-file-list>
+        <welcome-file>news</welcome-file>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>login1.jsp</welcome-file>
+    </welcome-file-list>
 
 </web-app>
