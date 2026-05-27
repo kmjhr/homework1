@@ -29,7 +29,7 @@ public class HistoryInquiryListServlet extends HttpServlet {
 
             String keyword = req.getParameter("keyword");
             // 历史报价库：展示所有已报价单据和导入的历史数据
-            StringBuilder sql = new StringBuilder("SELECT * FROM inquiry_batch WHERE status='已报价' OR is_history=1");
+            StringBuilder sql = new StringBuilder("SELECT * FROM inquiry_batch WHERE (status='已报价' OR is_history=1)");
             ArrayList<Object> params = new ArrayList<>();
 
             if (keyword != null && !keyword.trim().isEmpty()) {
@@ -55,7 +55,6 @@ public class HistoryInquiryListServlet extends HttpServlet {
                 in.setTotalPrice(rs.getDouble("total_price"));
                 in.setStatus(rs.getString("status"));
                 in.setCreateTime(rs.getString("create_time"));
-                in.setIsFavorite(rs.getInt("is_favorite"));
                 in.setSource(rs.getString("source"));
                 historyList.add(in);
             }

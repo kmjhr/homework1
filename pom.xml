@@ -1,23 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.zy.one</groupId>
-    <artifactId>homework1</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>war</packaging>
+    <!-- Maven坐标配置 -->
+    <groupId>com.zy.one</groupId>        <!-- 项目组标识 -->
+    <artifactId>homework3</artifactId>   <!-- 项目名称 -->
+    <version>1.0-SNAPSHOT</version>      <!-- 版本号 -->
+    <packaging>war</packaging>           <!-- 打包类型：Web应用 -->
 
+    <!-- 项目属性配置 -->
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>  <!-- 编码格式 -->
+        <maven.compiler.source>17</maven.compiler.source>                   <!-- 编译源版本 -->
+        <maven.compiler.target>17</maven.compiler.target>                   <!-- 编译目标版本 -->
     </properties>
 
+    <!-- 项目依赖管理 -->
     <dependencies>
-        <!-- Jakarta Servlet API -->
+        <!-- 
+            1. Jakarta Servlet API 
+            用途：提供Servlet、HttpServletRequest、HttpServletResponse等核心类
+            作用：支撑整个Web应用的请求响应处理，是JavaWeb开发的基础依赖
+            scope=provided：由Web容器（如Tomcat）提供，不打包进WAR
+        -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -25,14 +33,17 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- JSTL API -->
+        <!-- 
+            2. JSTL (JavaServer Pages Standard Tag Library)
+            用途：提供JSP页面中的标签库支持
+            作用：在JSP中使用<c:forEach>、<c:if>、<c:choose>等标签，简化页面逻辑
+            包含API和Implementation两部分
+        -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
             <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
             <version>3.0.0</version>
         </dependency>
-
-        <!-- JSTL Implementation -->
         <dependency>
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
@@ -40,21 +51,25 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- MySQL Connector -->
+        <!-- 
+            3. MySQL Connector
+            用途：MySQL数据库驱动
+            作用：实现JDBC连接MySQL数据库，支持数据库的增删查改操作
+            项目中用于产品管理、询价管理、用户管理等模块的数据持久化
+        -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
             <version>8.0.33</version>
         </dependency>
 
-        <!-- Jsoup for News Crawler -->
-        <dependency>
-            <groupId>org.jsoup</groupId>
-            <artifactId>jsoup</artifactId>
-            <version>1.17.2</version>
-        </dependency>
-
-        <!-- Apache POI for Excel support -->
+        <!-- 
+            4. Apache POI
+            用途：Excel文件读写工具
+            作用：支持产品批量导入（Excel→数据库）和历史报价导出（数据库→Excel）
+            poi：支持xls格式（Excel 97-2003）
+            poi-ooxml：支持xlsx格式（Excel 2007+）
+        -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
@@ -66,33 +81,29 @@
             <version>5.2.3</version>
         </dependency>
 
-        <!-- Apache Commons for POI support -->
+        <!-- 
+            5. Jsoup HTML Parser
+            用途：HTML解析工具
+            作用：新闻爬虫功能，从外部网站抓取新闻数据并展示在首页
+            使用类：com.zy.one.NewsCrawler.java
+        -->
         <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-collections4</artifactId>
-            <version>4.4</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-compress</artifactId>
-            <version>1.26.0</version>
-        </dependency>
-
-        <!-- Logging (Log4j2) - Updated to fix vulnerabilities -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-api</artifactId>
-            <version>2.22.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-            <version>2.22.1</version>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.17.2</version>
         </dependency>
     </dependencies>
 
+
+    <!-- Maven构建配置 -->
     <build>
         <plugins>
+            <!-- 
+                Maven Compiler Plugin
+                用途：Java代码编译插件
+                作用：将Java源文件编译为字节码文件(.class)
+                配置：指定Java 17版本编译
+            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -101,6 +112,19 @@
                     <release>17</release>
                 </configuration>
             </plugin>
+
+            <!-- 
+                Maven WAR Plugin
+                用途：WAR打包插件
+                作用：将项目打包为WAR文件，便于部署到Tomcat等Web容器
+                配置：指定插件版本3.3.2
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.3.2</version>
+            </plugin>
+
         </plugins>
     </build>
 </project>

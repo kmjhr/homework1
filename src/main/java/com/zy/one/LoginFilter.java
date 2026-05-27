@@ -59,8 +59,8 @@ public class LoginFilter implements Filter {
 
         // 排除不需要登录的路径
         String path = request.getServletPath();
-        if (path.equals("/login1.jsp") || path.equals("/RegisterServlet") || path.equals("/LoginServlet") || path.equals("/register.jsp") || 
-            path.equals("/news") || path.equals("/productList") || path.equals("/productDetail") || path.equals("/about.jsp") ||
+        if (path.equals("/login1.jsp") || path.equals("/RegisterServlet") || path.equals("/LoginServlet") || path.equals("/register.jsp")
+                || path.equals("/checkUsername") ||path.equals("/news") || path.equals("/productList") || path.equals("/productDetail") || path.equals("/about.jsp") ||
             path.equals("/index1.jsp") || path.equals("/error.jsp") || path.equals("/fileDownload") ||
             path.startsWith("/css/") || path.startsWith("/photo/")) {
             chain.doFilter(req, resp);

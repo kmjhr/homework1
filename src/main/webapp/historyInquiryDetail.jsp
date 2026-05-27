@@ -85,14 +85,6 @@
 
     <div class="box">
         <a href="historyInquiryList" class="btn">返回历史报价库</a>
-        <c:choose>
-            <c:when test="${batch.isFavorite == 1}">
-                <a href="favoriteAction?batchNo=${batch.batch_no}&type=remove" class="btn" style="background: #909399;" onclick="return confirm('确定取消收藏该报价吗？')">取消收藏</a>
-            </c:when>
-            <c:otherwise>
-                <a href="favoriteAction?batchNo=${batch.batch_no}&type=add" class="btn" style="background: #FF9800;" onclick="return confirm('确定收藏该报价吗？')">收藏</a>
-            </c:otherwise>
-        </c:choose>
     </div>
 </div>
 </body>

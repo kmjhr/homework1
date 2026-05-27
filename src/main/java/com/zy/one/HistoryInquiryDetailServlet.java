@@ -44,7 +44,6 @@ public class HistoryInquiryDetailServlet extends HttpServlet {
                     batch.put("staff_remark", rs.getString("staff_remark"));
                     batch.put("handle_status", rs.getString("handle_status"));
                     batch.put("file_path", rs.getString("file_path"));
-                    batch.put("isFavorite", rs.getInt("is_favorite"));
                 }
             }
 

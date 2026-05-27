@@ -13,7 +13,6 @@ public class Inquiry {
     private String status;
     private String source;
     private Date createTime;
-    private int isFavorite;
 
     public String getBatchNo() {
         return batchNo;
@@ -93,13 +92,5 @@ public class Inquiry {
 
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
-    }
-
-    public int getIsFavorite() {
-        return isFavorite;
-    }
-
-    public void setIsFavorite(int isFavorite) {
-        this.isFavorite = isFavorite;
     }
 }

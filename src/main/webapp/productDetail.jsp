@@ -51,6 +51,30 @@
       <div style="background: #f9f9f9; padding: 10px; border-radius: 4px;">
         ${product.intro}
       </div>
+      <br>
+      <c:choose>
+        <c:when test="${product.pname.contains('六角螺栓')}">
+          <a href="photo/六角螺栓.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:when test="${product.pname.contains('内六角扳手')}">
+          <a href="photo/内六角扳手.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:when test="${product.pname.contains('平垫圈')}">
+          <a href="photo/平垫圈.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:when test="${product.pname.contains('膨胀螺栓')}">
+          <a href="photo/膨胀螺栓.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:when test="${product.pname.contains('自攻螺丝')}">
+          <a href="photo/自攻螺丝.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:when test="${product.pname.contains('重型合页')}">
+          <a href="photo/重型合页.jpg" download class="btn">下载产品图片</a>
+        </c:when>
+        <c:otherwise>
+          <a href="photo/one.jpg" download class="btn">下载产品图片</a>
+        </c:otherwise>
+      </c:choose>
     </div>
   </div>
   <br>

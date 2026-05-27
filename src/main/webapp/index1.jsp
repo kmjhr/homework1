@@ -65,23 +65,6 @@
 </head>
 <body>
 
-<div class="carousel">
-    <div class="carousel-slides" id="carouselSlides">
-        <div class="carousel-slide"><img src="photo/a.jpg" alt="轮播图1"></div>
-        <div class="carousel-slide"><img src="photo/b.jpg" alt="轮播图2"></div>
-        <div class="carousel-slide"><img src="photo/c.jpg" alt="轮播图3"></div>
-        <div class="carousel-slide"><img src="photo/d.jpg" alt="轮播图4"></div>
-    </div>
-    <button class="carousel-arrow prev" onclick="moveSlide(-1)">&#10094;</button>
-    <button class="carousel-arrow next" onclick="moveSlide(1)">&#10095;</button>
-    <div class="carousel-dots" id="carouselDots">
-        <button class="carousel-dot active" onclick="goToSlide(0)"></button>
-        <button class="carousel-dot" onclick="goToSlide(1)"></button>
-        <button class="carousel-dot" onclick="goToSlide(2)"></button>
-        <button class="carousel-dot" onclick="goToSlide(3)"></button>
-    </div>
-</div>
-
 <script>
     let currentIndex = 0;
     const slides = document.getElementById('carouselSlides');

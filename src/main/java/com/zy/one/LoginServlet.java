@@ -44,14 +44,19 @@ public class LoginServlet extends HttpServlet {
             String sql = "SELECT * FROM user WHERE username=? AND password=?";
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, username);
-            pstmt.setString(2, password);
+            pstmt.setString(2, MD5Util.encode(password));
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                // 登录成功：存Session+跳转
+                // 登录成功：先销毁旧Session防止Session固定攻击，再创建新Session
+                HttpSession oldSession = request.getSession(false);
+                if (oldSession != null) {
+                    oldSession.invalidate();
+                }
+                
                 String role = rs.getString("role");
                 String company = rs.getString("company"); // 获取公司字段
-                HttpSession session = request.getSession();
+                HttpSession session = request.getSession(true); // 创建新Session
                 session.setAttribute("loginUser", username);
                 session.setAttribute("loginRole", role);
                 session.setAttribute("loginCompany", company); // 存入 Session
@@ -63,6 +68,8 @@ public class LoginServlet extends HttpServlet {
                     Cookie cookie = new Cookie("loginUser", username);
                     cookie.setMaxAge(7 * 24 * 60 * 60); // 7天
                     cookie.setPath(request.getContextPath()); // 设置路径为应用根路径
+                    cookie.setHttpOnly(true); // 防止JavaScript访问，增强安全性
+                    cookie.setSecure(request.isSecure()); // 仅在HTTPS连接时发送Cookie
                     response.addCookie(cookie); // 发送到客户端
                 }
 

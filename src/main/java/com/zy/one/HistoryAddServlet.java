@@ -28,7 +28,6 @@ public class HistoryAddServlet extends HttpServlet {
             String username = req.getParameter("username");
             String staffRemark = req.getParameter("staffRemark");
             String totalPriceStr = req.getParameter("totalPrice");
-            String isFavoriteStr = req.getParameter("isFavorite");
 
             if (batchNo == null || username == null || totalPriceStr == null) {
                 resp.getWriter().write("<script>alert('请填写必要信息！');history.back();</script>");
@@ -49,10 +48,9 @@ public class HistoryAddServlet extends HttpServlet {
             }
 
             double totalPrice = Double.parseDouble(totalPriceStr);
-            int isFavorite = "1".equals(isFavoriteStr) ? 1 : 0;
 
             // 插入批次信息
-            String batchSql = "INSERT INTO inquiry_batch (batch_no, username, total_quantity, total_price, staff_price, staff_remark, handle_status, status, is_favorite, is_history, create_time, update_time, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            String batchSql = "INSERT INTO inquiry_batch (batch_no, username, total_quantity, total_price, staff_price, staff_remark, handle_status, status, is_history, create_time, update_time, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             try (PreparedStatement pstmt = conn.prepareStatement(batchSql)) {
                 pstmt.setString(1, batchNo);
                 pstmt.setString(2, username);
@@ -62,11 +60,10 @@ public class HistoryAddServlet extends HttpServlet {
                 pstmt.setString(6, staffRemark);
                 pstmt.setString(7, "已报价");
                 pstmt.setString(8, "已报价");
-                pstmt.setInt(9, isFavorite);
-                pstmt.setInt(10, 1); // 标记为历史记录
+                pstmt.setInt(9, 1); // 标记为历史记录
+                pstmt.setTimestamp(10, new java.sql.Timestamp(new Date().getTime()));
                 pstmt.setTimestamp(11, new java.sql.Timestamp(new Date().getTime()));
-                pstmt.setTimestamp(12, new java.sql.Timestamp(new Date().getTime()));
-                pstmt.setString(13, "手动添加");
+                pstmt.setString(12, "手动添加");
                 pstmt.executeUpdate();
             }
 

@@ -79,6 +79,19 @@
     .links a { color:#1f4e79; text-decoration:none; }
     .links a:hover { text-decoration:underline; }
     .links span { color:#ddd; margin:0 15px; }
+    .username-status {
+      font-size: 12px;
+      text-align: left;
+      height: 20px;
+      margin-top: -10px;
+    }
+    .username-status.available { color: #4caf50; }
+    .username-status.taken { color: #f44336; }
+    .username-status.error { color: #ff9800; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
   </style>
 </head>
 <body>
@@ -92,11 +105,14 @@
       <h2>贸易管理系统 - 注册</h2>
 
       <div class="form-wrapper">
-        <form action="${pageContext.request.contextPath}/RegisterServlet" method="post">
-          <input name="username" placeholder="用户名" required>
+        <form action="${pageContext.request.contextPath}/RegisterServlet" method="post" id="registerForm">
+          <div class="form-group">
+            <input name="username" id="username" placeholder="用户名" required onblur="checkUsername()">
+            <div id="usernameStatus" class="username-status"></div>
+          </div>
           <input name="password" type="password" placeholder="密码" required>
           <input name="company" placeholder="所属公司全称" required>
-          <button type="submit">注册</button>
+          <button type="submit" id="submitBtn">注册</button>
         </form>
       </div>
 
@@ -108,6 +124,74 @@
     </div>
   </div>
 </div>
+
+<script>
+// 页面加载时启用按钮
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('submitBtn').disabled = false;
+});
+
+function checkUsername() {
+  var username = document.getElementById('username').value.trim();
+  var statusDiv = document.getElementById('usernameStatus');
+  var submitBtn = document.getElementById('submitBtn');
+
+  if (username.length === 0) {
+    statusDiv.className = 'username-status error';
+    statusDiv.textContent = '请输入用户名';
+    submitBtn.disabled = true;
+    return;
+  }
+  if (!/^[\u4e00-\u9fa5]{2,6}$/.test(username)) {
+    statusDiv.className = 'username-status error';
+    statusDiv.textContent = '✗ 用户名必须是 2~6 个汉字！';
+    submitBtn.disabled = true;
+    return;
+  }
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'checkUsername?username=' + encodeURIComponent(username), true);
+  xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var result = JSON.parse(xhr.responseText);
+          if (result.available) {
+            statusDiv.className = 'username-status available';
+            statusDiv.textContent = '✓ ' + result.message;
+            submitBtn.disabled = false;
+          } else {
+            statusDiv.className = 'username-status taken';
+            statusDiv.textContent = '✗ ' + result.message;
+            submitBtn.disabled = true; // 用户名已存在，禁止提交
+          }
+        } catch (e) {
+          statusDiv.className = 'username-status error';
+          statusDiv.textContent = '检查失败，可尝试直接提交';
+          submitBtn.disabled = false; // 解析失败时允许提交
+        }
+      } else {
+        statusDiv.className = 'username-status error';
+        statusDiv.textContent = '网络异常，可尝试直接提交';
+        submitBtn.disabled = false; // 请求失败时允许提交
+      }
+    }
+  };
+
+  xhr.send();
+}
+
+// 表单提交前再次检查
+document.getElementById('registerForm').onsubmit = function() {
+  var statusDiv = document.getElementById('usernameStatus');
+  if (statusDiv.classList.contains('taken')) {
+    alert('用户名已被注册，请选择其他用户名');
+    return false;
+  }
+  return true;
+};
+</script>
 
 </body>
 </html>

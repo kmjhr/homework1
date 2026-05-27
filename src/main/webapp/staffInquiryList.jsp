@@ -14,14 +14,11 @@
     <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
         <form action="staffInquiryList" method="get" style="display: flex; gap: 10px; align-items: center;">
             <input type="text" name="keyword" value="${keyword}" placeholder="搜索批次号/用户名..." style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
-            <select name="status" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            <select name="status" onchange="this.form.submit()" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
                 <option value="">全部状态</option>
-                <option value="待审核" ${status == '待审核' ? 'selected' : ''}>待处理</option>
-                <option value="待报价" ${status == '待报价' ? 'selected' : ''}>待处理</option>
-                <option value="未处理" ${status == '未处理' ? 'selected' : ''}>待处理</option>
+                <option value="待处理" ${status == '待处理' ? 'selected' : ''}>待处理</option>
                 <option value="已报价" ${status == '已报价' ? 'selected' : ''}>已报价</option>
                 <option value="已拒绝" ${status == '已拒绝' ? 'selected' : ''}>已拒绝</option>
-                <option value="已打回" ${status == '已打回' ? 'selected' : ''}>已拒绝</option>
             </select>
             <button type="submit" class="btn">搜索</button>
             <a href="staffInquiryList" class="btn" style="background: #909399;">重置</a>

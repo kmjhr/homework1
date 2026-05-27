@@ -33,7 +33,7 @@ public class InquiryImportServlet extends HttpServlet {
              Connection conn = DBUtil.getConnection()) {
             
             Sheet sheet = workbook.getSheetAt(0);
-            String sqlBatch = "INSERT INTO inquiry_batch(batch_no, username, total_quantity, total_price, status, create_time, staff_price, is_history, is_favorite, source) VALUES(?, ?, ?, ?, ?, ?, ?, 1, 0, 'Excel导入')";
+            String sqlBatch = "INSERT INTO inquiry_batch(batch_no, username, total_quantity, total_price, status, create_time, staff_price, is_history, source) VALUES(?, ?, ?, ?, ?, ?, ?, 1, 'Excel导入')";
             String sqlItem = "INSERT INTO inquiry_item(batch_no, product_name, quantity, unit_price, total_price) VALUES(?, ?, ?, ?, ?)";
             
             try (PreparedStatement pstmtBatch = conn.prepareStatement(sqlBatch);

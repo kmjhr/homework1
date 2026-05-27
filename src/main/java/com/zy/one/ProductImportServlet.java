@@ -14,8 +14,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.util.ArrayList;
-import java.util.List;
 
 @WebServlet("/productImport")
 @MultipartConfig(
@@ -34,7 +32,7 @@ public class ProductImportServlet extends HttpServlet {
         try (InputStream is = filePart.getInputStream();
              Workbook workbook = new XSSFWorkbook(is);
              Connection conn = DBUtil.getConnection()) {
-            
+
             Sheet sheet = workbook.getSheetAt(0);
             String sql = "INSERT INTO product(pname, price, intro, spec, img_path) VALUES(?, ?, ?, ?, ?)";
             try (PreparedStatement pstmt = conn.prepareStatement(sql)) {

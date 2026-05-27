@@ -73,11 +73,6 @@
                 <input type="number" step="0.01" name="totalPrice" placeholder="输入总报价" required style="width:200px;">
             </div>
 
-            <div class="form-group">
-                <label>是否收藏：</label>
-                <input type="checkbox" name="isFavorite" value="1"> 加入收藏
-            </div>
-
             <button type="submit" class="btn btn-primary">保存添加</button>
             <a href="historyInquiryList" class="btn">取消</a>
         </form>

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AnalysisUIOptions">
+    <option name="ANALYZE_INJECTED_CODE" value="false" />
+  </component>
   <component name="ArtifactsWorkspaceSettings">
     <artifacts-to-build>
-      <artifact name="homework1:war" />
+      <artifact name="homework3:war" />
     </artifacts-to-build>
   </component>
   <component name="AutoImportSettings">
@@ -10,47 +13,47 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="67afcec8-7093-488d-bcbe-bfacdc2b3d8b" name="更改" comment="第一">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/AppContextListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/CharacterEncodingFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/NewsServlet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductSearchServlet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/SessionListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/a.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/b.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/c.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/d.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/内六角扳手.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/平垫圈.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/膨胀螺栓.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/重型合页.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/webapp/photo/world.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/webContexts.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/InquiryServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/InquiryServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/AppContextListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/CharacterEncodingFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/FavoriteActionServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/FavoriteInquiryListServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryAddServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryAddServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryInquiryDetailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryInquiryDetailServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryInquiryListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/HistoryInquiryListServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/Inquiry.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/Inquiry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/InquiryImportServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/InquiryImportServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/LoginFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/LoginFilter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/LoginServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/NewsCrawler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/NewsCrawler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductAddServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductAddServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductDetailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductDetailServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductEditServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductEditServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductImportServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductImportServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductListServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductSearchServlet.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/RegisterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/RegisterServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/SessionListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffDashboardServlet.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryDetailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryDetailServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryListServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/UserCenterServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/UserCenterServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/one.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/about.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/about.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/css/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/css/common.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/companyPrice.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/companyPrice.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/favoriteInquiryList.jsp" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/header.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/header.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/historyAdd.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/historyAdd.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/historyInquiryDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/historyInquiryDetail.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/historyInquiryList.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/historyInquiryList.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/index1.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/index1.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/login1.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/login1.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/logout.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/logout.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/inquiry.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inquiry.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/inquiryDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inquiryDetail.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/news.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/news.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/productAdd.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productAdd.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/productDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productDetail.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/productEdit.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productEdit.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/productList.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productList.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/register.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/register.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/staffCenter.jsp" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/staffInquiryDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/staffInquiryDetail.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/webapp/staffInquiryList.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/staffInquiryList.jsp" afterDir="false" />
     </list>
@@ -76,6 +79,9 @@
     <option name="FILTER_INFO" value="true" />
     <option name="FILTER_DEBUG" value="true" />
     <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
   </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
@@ -104,7 +110,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/trae/homework1&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/trae/homework3&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -113,6 +119,7 @@
     &quot;project.structure.last.edited&quot;: &quot;模块&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -126,26 +133,25 @@
       <recent name="D:\code\homework1" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\trae\homework1\src\main\webapp\photo" />
       <recent name="D:\code\homework1\src\main\webapp\photo" />
       <recent name="D:\code\homework1\src\main\webapp" />
       <recent name="D:\code\homework1\src\main\webapp\WEB-INF" />
     </key>
   </component>
   <component name="RunManager" selected="Tomcat 服务器.Tomcat 10.1.52">
-    <configuration name="Tomcat 10.1.52" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.52" ALTERNATIVE_JRE_ENABLED="false">
-      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8097/homework1/index1.jsp" />
+    <configuration name="Tomcat 10.1.52" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.52" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080/homework3/index1.jsp" />
       <option name="UPDATING_POLICY" value="restart-server" />
       <deployment>
-        <artifact name="homework1:war">
+        <artifact name="homework3:war">
           <settings>
-            <option name="CONTEXT_PATH" value="/homework1" />
+            <option name="CONTEXT_PATH" value="/homework3" />
           </settings>
         </artifact>
       </deployment>
       <server-settings>
-        <option name="BASE_DIRECTORY_NAME" value="9eb0810a-ddbc-4ad6-ba78-5c3f2ea0d36c" />
-        <option name="HTTP_PORT" value="8097" />
-        <option name="JNDI_PORT" value="1095" />
+        <option name="BASE_DIRECTORY_NAME" value="88e9c933-5ca3-42e4-9946-752f1ccebb26" />
       </server-settings>
       <predefined_log_file enabled="true" id="Tomcat" />
       <predefined_log_file enabled="true" id="Tomcat Catalina" />
@@ -153,7 +159,7 @@
       <predefined_log_file id="Tomcat Host Manager" />
       <predefined_log_file id="Tomcat Localhost Access" />
       <RunnerSettings RunnerId="Debug">
-        <option name="DEBUG_PORT" value="4367" />
+        <option name="DEBUG_PORT" value="39853" />
       </RunnerSettings>
       <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
         <option name="USE_ENV_VARIABLES" value="true" />
@@ -218,7 +224,7 @@
       <method v="2">
         <option name="Make" enabled="true" />
         <option name="BuildArtifacts" enabled="true">
-          <artifact name="homework1:war" />
+          <artifact name="homework3:war" />
         </option>
       </method>
     </configuration>
@@ -228,8 +234,10 @@
       <predefined_log_file id="Tomcat Catalina Log" />
       <predefined_log_file id="Tomcat Manager Log" />
       <predefined_log_file id="Tomcat Host Manager Log" />
+      <option name="catalinaBase" value="C:\Users\KHRMJ\.SmartTomcat\homework3\homework3" />
       <option name="contextPath" value="/homework1" />
       <option name="docBase" value="$PROJECT_DIR$/src/main/webapp" />
+      <option name="extraClassPath" value="" />
       <option name="tomcatInfo">
         <TomcatInfo>
           <option name="name" value="Apache Tomcat/10.1.52" />
@@ -237,7 +245,8 @@
           <option name="version" value="10.1.52.0" />
         </TomcatInfo>
       </option>
-      <module name="homework1" />
+      <option name="vmOptions" value="" />
+      <module name="homework3" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -275,7 +284,10 @@
       <workItem from="1777432636561" duration="608000" />
       <workItem from="1777435111433" duration="1103000" />
       <workItem from="1778113834335" duration="3494000" />
-      <workItem from="1778721608913" duration="742000" />
+      <workItem from="1778721608913" duration="13155000" />
+      <workItem from="1779348104784" duration="484000" />
+      <workItem from="1779699903324" duration="13211000" />
+      <workItem from="1779773032886" duration="2605000" />
     </task>
     <task id="LOCAL-00001" summary="第一">
       <option name="closed" value="true" />
@@ -293,7 +305,31 @@
       <option name="project" value="LOCAL" />
       <updated>1776762505444</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="第一">
+      <option name="closed" value="true" />
+      <created>1778722554781</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1778722554781</updated>
+    </task>
+    <task id="LOCAL-00004" summary="第一">
+      <option name="closed" value="true" />
+      <created>1778722639225</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1778722639225</updated>
+    </task>
+    <task id="LOCAL-00005" summary="第一">
+      <option name="closed" value="true" />
+      <created>1778722646721</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1778722646721</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

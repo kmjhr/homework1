@@ -1,6 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %> <!-- 新增JSTL标签库 -->
+<%@ taglib prefix="c" uri="jakarta.tags.core" %> <!-- JSTL标签库 -->
 <div style="text-align: right; padding: 10px;">
+  <%-- 监听器应用：显示在线用户数和网站访问量 --%>
+  <span style="color: #666; font-size: 12px; margin-right: 15px;">
+    在线用户：${applicationScope.onlineUserCount > 0 ? applicationScope.onlineUserCount : 0} 人
+  </span>
+  <span style="color: #666; font-size: 12px; margin-right: 15px;">
+    访问量：${applicationScope.totalVisitCount > 0 ? applicationScope.totalVisitCount : 0}
+  </span>
   <%
     String loginUser = (String) session.getAttribute("loginUser");
     String loginCompany = (String) session.getAttribute("loginCompany");
@@ -24,7 +31,6 @@
     <c:when test="${sessionScope.loginRole == 'staff'}">
       <a href="${pageContext.request.contextPath}/staffInquiryList">询价处理</a>
       <a href="${pageContext.request.contextPath}/historyInquiryList">历史报价库</a>
-      <a href="${pageContext.request.contextPath}/favoriteInquiryList" >收藏报价库</a>
     </c:when>
     <%-- 普通用户/未登录：显示「询价中心」，指向userCenter --%>
     <c:otherwise>

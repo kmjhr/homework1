@@ -103,7 +103,6 @@ public class StaffInquiryDetailServlet extends HttpServlet {
             String staffPrice = req.getParameter("staff_price");
             String staffRemark = req.getParameter("staff_remark");
             String action = req.getParameter("action");
-            String isHistory = req.getParameter("isHistory"); // 获取收藏复选框
 
             // ===================== 修复：文件上传核心逻辑 =====================
             String fileName = null;
@@ -125,15 +124,14 @@ public class StaffInquiryDetailServlet extends HttpServlet {
 
             // ===================== 修复：数据库更新 =====================
             try (Connection conn = DBUtil.getConnection()) {
-                String sql = "UPDATE inquiry_batch SET staff_price=?,staff_remark=?,file_path=?,handle_status=?,status=?,is_favorite=? WHERE batch_no=?";
+                String sql = "UPDATE inquiry_batch SET staff_price=?,staff_remark=?,file_path=?,handle_status=?,status=? WHERE batch_no=?";
                 try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
                     pstmt.setDouble(1, Double.parseDouble(staffPrice));
                     pstmt.setString(2, staffRemark);
                     pstmt.setString(3, fileName); 
                     pstmt.setString(4, action.equals("audit") ? "已审核" : "已打回");
                     pstmt.setString(5, action.equals("audit") ? "已报价" : "已打回");
-                    pstmt.setInt(6, "1".equals(isHistory) ? 1 : 0); // 设置是否收藏
-                    pstmt.setString(7, batchNo);
+                    pstmt.setString(6, batchNo);
                     pstmt.executeUpdate();
                 }
             }

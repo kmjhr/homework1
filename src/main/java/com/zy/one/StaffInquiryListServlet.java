@@ -41,8 +41,20 @@ public class StaffInquiryListServlet extends HttpServlet {
                 params.add("%" + keyword.trim() + "%");
             }
             if (statusFilter != null && !statusFilter.trim().isEmpty()) {
-                sql.append(" AND status = ?");
-                params.add(statusFilter.trim());
+                String status = statusFilter.trim();
+                if ("待处理".equals(status)) {
+                    sql.append(" AND status IN (?, ?, ?)");
+                    params.add("待审核");
+                    params.add("待报价");
+                    params.add("未处理");
+                } else if ("已拒绝".equals(status)) {
+                    sql.append(" AND status IN (?, ?)");
+                    params.add("已拒绝");
+                    params.add("已打回");
+                } else {
+                    sql.append(" AND status = ?");
+                    params.add(status);
+                }
             }
             sql.append(" ORDER BY create_time DESC");
 
@@ -96,7 +108,6 @@ public class StaffInquiryListServlet extends HttpServlet {
         private String status;
         private String createTime;
         private int isHistory;
-        private int isFavorite;
         private String source;
 
         public String getSource() {
@@ -105,14 +116,6 @@ public class StaffInquiryListServlet extends HttpServlet {
 
         public void setSource(String source) {
             this.source = source;
-        }
-
-        public int getIsFavorite() {
-            return isFavorite;
-        }
-
-        public void setIsFavorite(int isFavorite) {
-            this.isFavorite = isFavorite;
         }
 
         public int getIsHistory() {

@@ -12,7 +12,7 @@
 
     <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
         <form action="historyInquiryList" method="get" style="display: flex; gap: 10px; align-items: center;">
-            <input type="text" name="keyword" placeholder="在历史库中搜索批次号/用户名..." value="${param.keyword}"
+            <input type="text" name="keyword" placeholder="在历史库中搜索批次号/用户名..." value="${keyword}"
                    style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
             <button type="submit" class="btn">搜索</button>
             <a href="historyInquiryList" class="btn" style="background: #909399;">重置</a>
@@ -77,14 +77,6 @@
                 <td>
                     <a href="historyInquiryDetail?batchNo=${item.batchNo}" class="btn-small">查看明细</a>
                     <a href="historyDelete?batchNo=${item.batchNo}" class="btn-small btn-danger" onclick="return confirm('确定删除该报价吗？')">删除</a>
-                    <c:choose>
-                        <c:when test="${item.isFavorite == 1}">
-                            <a href="favoriteAction?batchNo=${item.batchNo}&type=remove" class="btn-small" style="background: #909399; color: white;" onclick="return confirm('确定取消收藏该报价吗？')">取消收藏</a>
-                        </c:when>
-                        <c:otherwise>
-                            <a href="favoriteAction?batchNo=${item.batchNo}&type=add" class="btn-small" style="background: #FF9800; color: white;" onclick="return confirm('确定收藏该报价吗？')">收藏</a>
-                        </c:otherwise>
-                    </c:choose>
                 </td>
             </tr>
         </c:forEach>
