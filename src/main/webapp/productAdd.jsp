@@ -8,11 +8,11 @@
 <%@ include file="header.jsp" %>
 <div style="width:600px;margin:20px auto;">
     <h2>添加产品</h2>
-    <form action="productAdd" method="post">
+    <form action="productAdd" method="post" enctype="multipart/form-data">
         名称：<input name="pname" required><br><br>
         价格：<input name="price" type="number" step="0.01" required><br><br>
         规格：<input name="specs" placeholder="例如：大号,中号,小号"><br><br>
-        图片：<input name="photo" placeholder="图片路径或文件名"><br><br>
+        图片：<input type="file" name="photo" accept="image/*" style="padding: 5px;"><br><br>
         介绍：<textarea name="intro" rows="5" cols="30"></textarea><br><br>
         <button type="submit">保存</button>
     </form>

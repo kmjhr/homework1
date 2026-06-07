@@ -19,14 +19,19 @@ public class FileDownloadServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         // 获取要下载的文件名
         String fileName = req.getParameter("filename");
+        // 获取文件目录（photo 或 upload）
+        String dir = req.getParameter("dir");
+        if (dir == null || dir.trim().isEmpty()) {
+            dir = "photo"; // 默认从photo目录下载
+        }
 
         if (fileName == null || fileName.trim().isEmpty()) {
             resp.getWriter().write("请指定要下载的文件名");
             return;
         }
 
-        // 直接使用原始文件名构建资源路径
-        String resourcePath = "/photo/" + fileName;
+        // 根据目录参数选择不同的文件路径
+        String resourcePath = "/" + dir + "/" + fileName;
         InputStream inputStream = getServletContext().getResourceAsStream(resourcePath);
 
         if (inputStream == null) {

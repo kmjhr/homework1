@@ -30,12 +30,7 @@
             </form>
             <a href="historyAdd.jsp" class="btn" style="background: #4caf50; color: white; align-self: center;">单条添加</a>
         </div>
-        <form action="historyBatchDelete" method="post" style="margin-top: 15px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
-            <strong style="color: #c62828;">批量删除选中记录:</strong>
-            <input type="text" name="batchNos" placeholder="输入批次号，多个用逗号分隔" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
-            <button type="submit" class="btn btn-danger" onclick="return confirm('确定要删除这些记录吗？')">批量删除</button>
-        </form>
-    </div>
+    </div></function></seed:tool_call>
 
     <div style="margin: 15px 0; display: flex; justify-content: space-between; align-items: center;">
         <span style="color: #666;">历史库共计 <strong>${historyList.size()}</strong> 条记录</span>
@@ -81,7 +76,8 @@
             </tr>
         </c:forEach>
     </table>
-    <div style="margin-top: 20px; display: flex; justify-content: flex-start;">
+    <div style="margin-top: 20px; display: flex; justify-content: flex-start; gap: 15px;">
+        <button type="button" class="btn btn-danger" onclick="batchDelete()">批量删除选中记录</button>
         <button type="submit" class="btn" style="background: #2196f3; color: white;" onclick="return validateDownloadForm()">批量下载选中记录</button>
     </div>
     </form>
@@ -108,6 +104,25 @@
                 return false;
             }
             return true;
+        }
+
+        function batchDelete() {
+            var checkboxes = document.getElementsByName('batchNos');
+            var checked = false;
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    checked = true;
+                    break;
+                }
+            }
+            if (!checked) {
+                alert('请至少选择一条记录');
+                return;
+            }
+            if (confirm('确定要删除选中的记录吗？')) {
+                document.getElementById('batchDownloadForm').action = 'historyBatchDelete';
+                document.getElementById('batchDownloadForm').submit();
+            }
         }
     </script>
 </div>

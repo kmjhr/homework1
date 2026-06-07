@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @WebServlet("/staffInquiryDetail")
-@MultipartConfig(maxFileSize = 1024 * 1024 * 10) // 最大10M
+@MultipartConfig(maxFileSize = 1024 * 1024 * 50) // 最大50M，支持大文件上传
 public class StaffInquiryDetailServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) {
@@ -104,8 +104,21 @@ public class StaffInquiryDetailServlet extends HttpServlet {
             String staffRemark = req.getParameter("staff_remark");
             String action = req.getParameter("action");
 
-            // ===================== 修复：文件上传核心逻辑 =====================
-            String fileName = null;
+            // 获取原有的文件路径（用于删除旧文件）
+            String oldFilePath = null;
+            try (Connection conn = DBUtil.getConnection()) {
+                String querySql = "SELECT file_path FROM inquiry_batch WHERE batch_no=?";
+                try (PreparedStatement pstmt = conn.prepareStatement(querySql)) {
+                    pstmt.setString(1, batchNo);
+                    ResultSet rs = pstmt.executeQuery();
+                    if (rs.next()) {
+                        oldFilePath = rs.getString("file_path");
+                    }
+                }
+            }
+
+            // ===================== 文件上传核心逻辑 =====================
+            String fileName = oldFilePath; // 默认保留原文件
             Part filePart = req.getPart("file");
             if (filePart != null && filePart.getSize() > 0) {
                 // 1. 兼容全浏览器获取文件名
@@ -113,16 +126,24 @@ public class StaffInquiryDetailServlet extends HttpServlet {
                 // 2. 生成唯一文件名，防止重复
                 fileName = UUID.randomUUID() + "_" + originalFilename;
 
-                // 3. 获取项目upload真实路径，自动创建文件夹（关键修复）
+                // 3. 获取项目upload真实路径，自动创建文件夹
                 String uploadPath = getServletContext().getRealPath("/upload");
                 File uploadDir = new File(uploadPath);
                 if (!uploadDir.exists()) uploadDir.mkdirs();
 
-                // 4. 写入文件
+                // 4. 删除旧文件（如果存在）
+                if (oldFilePath != null && !oldFilePath.isEmpty()) {
+                    File oldFile = new File(uploadPath + File.separator + oldFilePath);
+                    if (oldFile.exists()) {
+                        oldFile.delete();
+                    }
+                }
+
+                // 5. 写入新文件
                 filePart.write(uploadPath + File.separator + fileName);
             }
 
-            // ===================== 修复：数据库更新 =====================
+            // ===================== 数据库更新 =====================
             try (Connection conn = DBUtil.getConnection()) {
                 String sql = "UPDATE inquiry_batch SET staff_price=?,staff_remark=?,file_path=?,handle_status=?,status=? WHERE batch_no=?";
                 try (PreparedStatement pstmt = conn.prepareStatement(sql)) {

@@ -40,7 +40,7 @@
             <b>员工备注：</b>${empty batch.staff_remark ? '未备注' : batch.staff_remark}<br>
             <b>上传文件：</b>
             <c:if test="${not empty batch.file_path}">
-                <a href="upload/${batch.file_path}" target="_blank">点击下载</a>
+                <a href="fileDownload?filename=${batch.file_path}&dir=upload" target="_blank">点击下载</a>
             </c:if>
             <c:if test="${empty batch.file_path}">
                 无文件

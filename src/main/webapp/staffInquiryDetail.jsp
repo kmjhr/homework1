@@ -133,12 +133,22 @@
             <button onclick="openHistoryModal()">查看历史报价库</button>
         </div>
         
+        <c:if test="${not empty batch.file_path}">
+            <div style="background: #e8f5e9; padding: 12px; border-radius: 6px; margin-bottom: 15px; border: 1px solid #c8e6c9;">
+                <strong>已上传文件：</strong>
+                <a href="fileDownload?filename=${batch.file_path}&dir=upload" target="_blank" style="color: #2e7d32; text-decoration: underline;">点击下载</a>
+                <span style="margin-left: 10px; color: #666; font-size: 0.9em;">(如需替换，请重新上传)</span>
+            </div>
+        </c:if>
+        
         <form action="staffInquiryDetail" method="post" enctype="multipart/form-data">
             <input type="hidden" name="batchNo" value="${batch.batch_no}">
 
             <p>最终报价：<input type="number" step="0.01" name="staff_price" value="${batch.total_price}" required style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;"></p>
             <p>员工备注：<textarea name="staff_remark" rows="3" placeholder="填写审核备注" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;"></textarea></p>
-            <p>上传文件：<input type="file" name="file" accept=".pdf,.docx,.doc,.zip,.jpg,.png,.jpeg"></p>
+            <p>上传文件：<input type="file" name="file" style="padding: 5px;">
+                <span style="color: #666; font-size: 0.9em; margin-left: 10px;">(支持所有格式，包括图片、文档、压缩包等)</span>
+            </p>
 
             <button type="submit" name="action" value="audit" class="btn audit">通过审核</button>
             <button type="submit" name="action" value="reject" class="btn reject">打回询价</button>
