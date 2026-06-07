@@ -12,18 +12,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="67afcec8-7093-488d-bcbe-bfacdc2b3d8b" name="更改" comment="第一">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/DBUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/DBUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/FileDownloadServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/FileDownloadServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/Inquiry.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductAddServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/ProductAddServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryDetailServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/zy/one/StaffInquiryDetailServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/historyInquiryList.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/historyInquiryList.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/inquiryDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/inquiryDetail.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/productAdd.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/productAdd.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/webapp/staffInquiryDetail.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/staffInquiryDetail.jsp" afterDir="false" />
-    </list>
+    <list default="true" id="67afcec8-7093-488d-bcbe-bfacdc2b3d8b" name="更改" comment="第一" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -270,7 +259,7 @@
       <workItem from="1780831198739" duration="106000" />
       <workItem from="1780831332764" duration="151000" />
       <workItem from="1780831521936" duration="180000" />
-      <workItem from="1780831732693" duration="1376000" />
+      <workItem from="1780831732693" duration="1459000" />
     </task>
     <task id="LOCAL-00001" summary="第一">
       <option name="closed" value="true" />
